@@ -1,69 +1,50 @@
-/*
-Given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
-You may assume that each input would have exactly one solution, and you may not use the same element twice.
-You can return the answer in any order.
- Example 1:
-Input: nums = [2,7,11,15], target = 9
-Output: [0,1]
-Output: Because nums[0] + nums[1] == 9, we return [0, 1].
-Example 2:
-Input: nums = [3,2,4], target = 6
-Output: [1,2]
-Example 3:
-Input: nums = [3,3], target = 6
-Output: [0,1]
- */
-
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 
-class TwoSum {
+/** Earliest completing pair, breaking ties by the earliest first index. */
+public final class TwoSum {
+    private TwoSum() {}
 
-    //Brute Force
-    private static int[] twoSum0(int[] nums, int target) {
-        for (int i = 0; i < nums.length; i++) {
-            for (int j = i + 1; j < nums.length; j++) {
-                if (nums[j] == target - nums[i]) {
-                    return new int[] { i, j };
-                }
+    public static int[] find(int[] values, int target) {
+        Objects.requireNonNull(values, "values");
+        Map<Integer, Integer> first = new HashMap<>();
+        for (int j = 0; j < values.length; j++) {
+            // The subtraction can exceed the range of an int.
+            long needed = (long) target - values[j];
+            if (needed >= Integer.MIN_VALUE && needed <= Integer.MAX_VALUE) {
+                Integer i = first.get((int) needed);
+                if (i != null) return new int[] {i, j};
             }
+            first.putIfAbsent(values[j], j);
         }
         throw new IllegalArgumentException("No two sum solution");
     }
 
-    //Two-pass Hash Table
-    private static int[] twoSum1(int[] nums, int target) {
-        Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            map.put(nums[i], i);
+    /** A two-pass alternative. First occurrence indexes also handle duplicates. */
+    public static int[] twoPass(int[] values, int target) {
+        Map<Long, Integer> first = new HashMap<>();
+        for (int i = 0; i < values.length; i++) {
+            first.putIfAbsent((long) values[i], i);
         }
-        for (int i = 0; i < nums.length; i++) {
-            int complement = target - nums[i];
-            if (map.containsKey(complement) && map.get(complement) != i) {
-                return new int[] { i, map.get(complement) };
-            }
+        for (int j = 1; j < values.length; j++) {
+            Integer i = first.get((long) target - values[j]);
+            if (i != null && i < j) return new int[] {i, j};
         }
         throw new IllegalArgumentException("No two sum solution");
     }
 
-    //One-pass Hash Table
-    private static int[] twoSum2(int[] nums, int target) {
-        Map<Integer, Integer> map = new HashMap<>();
-        for (int i = 0; i < nums.length; i++) {
-            int complement = target - nums[i];
-            if (map.containsKey(complement)) {
-                return new int[] { map.get(complement), i };
+    public static int[] reference(int[] values, int target) {
+        for (int j = 1; j < values.length; j++) {
+            for (int i = 0; i < j; i++) {
+                if ((long) values[i] + values[j] == target) return new int[] {i, j};
             }
-            map.put(nums[i], i);
         }
         throw new IllegalArgumentException("No two sum solution");
     }
 
     public static void main(String[] args) {
-
-            int[] num = {2,7,11,15};
-        System.out.println(Arrays.toString(twoSum1(num, 9)));
-
+        System.out.println(Arrays.toString(find(new int[] {2, 7, 11, 15}, 9)));
     }
 }
