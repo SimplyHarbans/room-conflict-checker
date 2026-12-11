@@ -23,6 +23,15 @@
                 <version>3.5.0</version>
                 <executions>
                     <execution>
+                        <id>check-schedules</id>
+                        <phase>test</phase>
+                        <goals><goal>java</goal></goals>
+                        <configuration>
+                            <mainClass>ScheduleTest</mainClass>
+                            <classpathScope>test</classpathScope>
+                        </configuration>
+                    </execution>
+                    <execution>
                         <id>compare-implementations</id>
                         <phase>test</phase>
                         <goals><goal>java</goal></goals>
