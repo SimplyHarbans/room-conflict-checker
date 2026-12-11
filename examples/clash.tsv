@@ -1,0 +1,5 @@
+revision	13
+booking_id	room	start_utc	minutes
+A-07	Birch	2026-09-18T07:00:00Z	60
+R-101	Cedar	2026-09-18T08:00:00Z	60
+C-09	Birch	2026-09-18T07:45:00Z	60

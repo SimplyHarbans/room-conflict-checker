@@ -1,4 +1,35 @@
-# Java algorithms · session conflicts and pair search
+# Room Conflict Checker
+
+Birch is free at 08:00 UTC. A second group wants to start at 07:45. Which confirmed reservation would they interrupt, and for how long?
+
+This Java tool checks a snapshot before a coordinator offers a time. It uses the rooms from [Timbre](https://github.com/SimplyHarbans/timbre-studio) with explicit fictional dates and durations. It never changes a reservation.
+
+## Review a schedule
+
+Use JDK 11 or later. Run from the repository root.
+
+```sh
+javac --release 11 -d out src/main/java/Schedule.java src/main/java/RoomReview.java src/test/java/RoomReviewTest.java
+java -cp out RoomReviewTest
+java -cp out RoomReview examples/after.tsv
+java -cp out RoomReview examples/clash.tsv
+```
+
+The last command exits with code 1. Birch bookings A-07 and C-09 on lines 3 and 5 overlap for 15 minutes, from 07:45 to 08:00 UTC on 18 September 2026. The earlier [after snapshot](examples/after.tsv) has adjacent bookings and passes. Review the first conflict, correct the source and check again. Malformed input returns 2. Both failure modes leave standard output empty for downstream consumers.
+
+A [snapshot](examples/before.tsv) begins with `revision` and a nonnegative integer up to 9,007,199,254,740,991, separated by a tab. The next line names the four tab-separated fields. Each booking ID must be unique. Room and booking IDs are case-sensitive ASCII letters and digits, with hyphens or underscores permitted after the first character, up to 64 characters. Use UTC at whole minutes with seconds set to 00 and a duration of 1 to 1,440 minutes.
+
+## Reproduce a delayed reply
+
+Generate two answers to the same question. With [Room Availability Cache](https://github.com/SimplyHarbans/room-availability-cache) checked out beside this repository, Node.js 20+ can replay them in reverse order.
+
+```sh
+java -cp out RoomReview examples/before.tsv Birch 2026-09-18T08:00:00Z 60 > out/before.tsv
+java -cp out RoomReview examples/after.tsv Birch 2026-09-18T08:00:00Z 60 > out/after.tsv
+node ../room-availability-cache/desk.js out/before.tsv out/after.tsv
+```
+
+Each successful query prints one TSV row with revision, room, UTC start, minutes and a boolean. Revision 11 says free. Revision 12 says occupied. An occupied slot is a valid answer and returns 0. The tool declines queries for rooms absent from the snapshot. It assumes the supplied calendar covers the requested period and trusts the supplied revision. A real booking still needs an atomic check against the latest calendar.
 
 ## Does this calendar contain a double booking?
 
@@ -43,10 +74,10 @@ java -cp out TwoSum
 java -cp out TwoSumTest
 ```
 
-Alternatively, `mvn test` runs both comparisons. The pair search test driver enumerates all arrays of length zero to five over −2 through 2, checks targets −5 through 5 and adds four explicit cases.
+Alternatively, `mvn test` runs the schedule, snapshot and pair checks. The pair search test driver enumerates all arrays of length zero to five over −2 through 2, checks targets −5 through 5 and adds four explicit cases.
 
 ## Why use a wider intermediate?
 
 For the array `[2147483647, 1]`, a target of `-2147483648` can appear to match with wrapping arithmetic. The mathematical sum is 2147483648. Computing the complement as a long and checking its bounds prevents that false positive.
 
-[Implementation](src/main/java/TwoSum.java) · [Executable checks](src/test/java/TwoSumTest.java) · [JavaScript](https://github.com/SimplyHarbans/DataStructures_DesignPatterns_JS) · [Python](https://github.com/SimplyHarbans/DataStructures_DesignPatterns_Python3)
+[Implementation](src/main/java/TwoSum.java) · [Executable checks](src/test/java/TwoSumTest.java) · [JavaScript](https://github.com/SimplyHarbans/room-availability-cache) · [Python](https://github.com/SimplyHarbans/timbre-acceptance)
