@@ -1,5 +1,17 @@
 # Room Conflict Checker
 
+[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+
+**Scheduling · Java**
+
+## Check a time window before quoting a room
+
+Give the [clashing schedule](examples/clash.tsv) to the CLI. It must identify the two reservations and their 15-minute overlap. A clean snapshot only speaks for its own revision.
+
+Send the before and after replies to the [availability cache](https://github.com/SimplyHarbans/room-availability-cache). The later network response can contain the older calendar.
+
+---
+
 Birch is free at 08:00 UTC. A second group wants to start at 07:45. Which confirmed reservation would they interrupt, and for how long?
 
 This Java tool checks a snapshot before a coordinator offers a time. It uses the rooms from [Timbre](https://github.com/SimplyHarbans/timbre-studio) with explicit fictional dates and durations. It never changes a reservation.
