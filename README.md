@@ -1,24 +1,16 @@
-# Room Conflict Checker
+# Room conflict checker · Java
 
-**Harbans Singh Grewal** · Technical Lead & Solutions Architect · [End-to-end Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#lifecycle) · [CV](https://simplyharbans.github.io/cv/)
+<a id="check-a-time-window-before-quoting-a-room"></a>
 
-**Scheduling · Java**
+## How much of a room offer can I guarantee?
 
-Before quoting a room, I check the whole interval against one schedule revision. The Java example reports exactly where commitments overlap so the coordinator can resolve the conflict.
+A coordinator wants to offer Birch at 07:45. The new request overlaps an existing reservation by 15 minutes. I want the coordinator to see both commitments and the exact overlap before quoting.
 
-[Run Studio](https://simplyharbans.github.io/workspace/#/demo) · [Spring AI traces and private launch](https://simplyharbans.github.io/studio-ai/) · [Architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Port Call](https://simplyharbans.github.io/port-call/) · [Engineering blog](https://simplyharbans.github.io/blog/)
+[Read the interval check](src/main/java/Schedule.java) · [Inspect the boundary cases](src/test/java/ScheduleTest.java) · [Load the clash](examples/clash.tsv)
 
-## Check a time window before quoting a room
+The checker can establish that an interval was free at a specific revision. A concurrent booking can invalidate that answer. I would recheck inside the reservation transaction.
 
-Give the [clashing schedule](examples/clash.tsv) to the CLI. It must identify the two reservations and their 15-minute overlap. A clean snapshot only speaks for its own revision.
-
-Send the before and after replies to the [availability cache](https://github.com/SimplyHarbans/room-availability-cache). The later network response can contain the older calendar.
-
----
-
-Birch is free at 08:00 UTC. A second group wants to start at 07:45. Which confirmed reservation would they interrupt, and for how long?
-
-This Java tool checks a snapshot before a coordinator offers a time. It uses the rooms from [Timbre](https://github.com/SimplyHarbans/timbre-studio) with explicit fictional dates and durations. It never changes a reservation.
+[Replay a delayed response](https://github.com/SimplyHarbans/room-availability-cache) · [Try the planning case](https://simplyharbans.github.io/ai-engineering/?events=delayed#walkthrough)
 
 ## Review a schedule
 
@@ -97,3 +89,7 @@ Alternatively, `mvn test` runs the schedule, snapshot and pair checks. The pair 
 For the array `[2147483647, 1]`, a target of `-2147483648` can appear to match with wrapping arithmetic. The mathematical sum is 2147483648. Computing the complement as a long and checking its bounds prevents that false positive.
 
 [Implementation](src/main/java/TwoSum.java) · [Executable checks](src/test/java/TwoSumTest.java) · [JavaScript](https://github.com/SimplyHarbans/room-availability-cache) · [Python](https://github.com/SimplyHarbans/timbre-acceptance)
+
+---
+
+[Harbans Singh Grewal](https://github.com/SimplyHarbans) · [Software Delivery Intelligence](https://simplyharbans.github.io/ai-engineering/#walkthrough) · [Studio architecture](https://simplyharbans.github.io/timbre/) · [All components](https://simplyharbans.github.io/#projects) · [Engineering blog](https://simplyharbans.github.io/blog/) · [CV](https://simplyharbans.github.io/cv/)
