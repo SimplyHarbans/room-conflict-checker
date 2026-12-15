@@ -1,5 +1,7 @@
 # Room conflict checker · Java
 
+[Portfolio in one minute](https://simplyharbans.github.io/#overview) · [Which test would catch a broken rule?](https://simplyharbans.github.io/blog/one-good-run/)
+
 <a id="check-a-time-window-before-quoting-a-room"></a>
 
 ## How much of a room offer can I guarantee?
